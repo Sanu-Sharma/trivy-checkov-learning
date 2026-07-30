@@ -8,10 +8,10 @@ Simple revision notes for scanning Docker images using **Trivy** on an AWS EC2 i
 
 ```bash
 # Connect to EC2 instance
-ssh -i "your-key.pem" ubuntu@<EC2-Public-IP>
+MAKE EC2 INSTANCE ON AWS
 
 # Update system
-sudo apt update -y && sudo apt upgrade -y
+sudo apt update 
 ```
 
 > ⚠️ **Tip:** Use at least **20 GB** disk size while creating the EC2 instance (default 8 GB is not enough for Trivy's vulnerability database).
@@ -21,7 +21,7 @@ sudo apt update -y && sudo apt upgrade -y
 ## 2️⃣ Install Docker
 
 ```bash
-sudo apt install docker.io -y
+sudo apt install docker.io 
 sudo systemctl start docker
 sudo systemctl enable docker
 sudo usermod -aG docker $USER
