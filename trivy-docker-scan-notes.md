@@ -47,7 +47,7 @@ trivy --version
 ## 4️⃣ Pull a Docker Image
 
 ```bash
-docker pull nginx:latest
+docker pull nginx
 docker images   # confirm image is present
 ```
 
@@ -57,12 +57,12 @@ docker images   # confirm image is present
 
 ### Basic scan (shows everything)
 ```bash
-trivy image nginx:latest
+trivy image nginx
 ```
 
 ### Clean scan (recommended — only serious + fixable issues)
 ```bash
-trivy image --severity HIGH,CRITICAL --ignore-unfixed nginx:latest
+trivy image --severity HIGH,CRITICAL --ignore-unfixed nginx
 ```
 
 ### Other useful scan options
@@ -71,13 +71,13 @@ trivy image --severity HIGH,CRITICAL --ignore-unfixed nginx:latest
 trivy image -f json -o report.json nginx:latest
 
 # Scan only OS packages
-trivy image --vuln-type os nginx:latest
+trivy image --vuln-type os nginx
 
 # Scan only app dependencies/libraries
-trivy image --vuln-type library nginx:latest
+trivy image --vuln-type library nginx
 
 # Fail the pipeline if CRITICAL vulnerabilities found
-trivy image --severity CRITICAL --exit-code 1 nginx:latest
+trivy image --severity CRITICAL --exit-code 1 nginx
 ```
 
 ---
@@ -101,13 +101,13 @@ trivy image --severity CRITICAL --exit-code 1 nginx:latest
 
 ### Method 1: Upgrade all OS packages
 ```dockerfile
-FROM nginx:latest
+FROM nginx
 RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
 ```
 
 ### Method 2: Upgrade specific package only
 ```dockerfile
-FROM nginx:latest
+FROM nginx
 RUN apt-get update && apt-get install -y --only-upgrade libexpat1 libtiff6
 ```
 
