@@ -4,7 +4,7 @@ Simple revision notes for scanning Docker images using **Trivy** on an AWS EC2 i
 
 ---
 
-## 1️⃣ EC2 Setup
+## 1 EC2 Setup
 
 ```bash
 # Connect to EC2 instance
@@ -18,7 +18,7 @@ sudo apt update
 
 ---
 
-## 2️⃣ Install Docker
+## 2 Install Docker
 
 ```bash
 sudo apt install docker.io 
@@ -33,7 +33,7 @@ docker --version
 
 ---
 
-## 3️⃣ Install Trivy
+## 3 Install Trivy
 
 ```bash
 curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sudo sh -s -- -b /usr/local/bin
@@ -44,16 +44,21 @@ trivy --version
 
 ---
 
-## 4️⃣ Pull a Docker Image
+## 4 Pull a Docker Image
 
 ```bash
 docker pull nginx
 docker images   # confirm image is present
 ```
 
+## 5 Fixes Trivy's disk quota error by moving temp storage to main disk.
+mkdir -p ~/trivy-tmp
+echo 'export TMPDIR=~/trivy-tmp' >> ~/.bashrc
+source ~/.bashrc
+
 ---
 
-## 5️⃣ Run Trivy Scan
+## 6 Run Trivy Scan
 
 ### Basic scan (shows everything)
 ```bash
@@ -82,7 +87,7 @@ trivy image --severity CRITICAL --exit-code 1 nginx
 
 ---
 
-## 6️⃣ How to Read the Output
+## 7 How to Read the Output
 
 | Column | Meaning |
 |---|---|
@@ -95,7 +100,7 @@ trivy image --severity CRITICAL --exit-code 1 nginx
 
 ---
 
-## 7️⃣ How to Fix HIGH/CRITICAL Vulnerabilities
+## 8 How to Fix HIGH/CRITICAL Vulnerabilities
 
 **Concept:** Fixing = Updating the outdated package to its patched version.
 
@@ -126,7 +131,7 @@ trivy image --severity HIGH,CRITICAL --ignore-unfixed nginx:fixed
 
 ---
 
-## 8️⃣ Common Errors & Fixes
+## 9 Common Errors & Fixes
 
 | Error | Fix |
 |---|---|
