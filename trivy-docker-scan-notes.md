@@ -53,7 +53,9 @@ docker images   # confirm image is present
 
 ## 5 Fixes Trivy's disk quota error by moving temp storage to main disk.
 mkdir -p ~/trivy-tmp
+
 echo 'export TMPDIR=~/trivy-tmp' >> ~/.bashrc
+
 source ~/.bashrc
 
 ---
